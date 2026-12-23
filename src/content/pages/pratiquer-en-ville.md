@@ -12,4 +12,4 @@ description: "Les groupes de méditation de Bodhicharya France à Colmar, Meudon
 - Pont-à-Mousson
 - Strasbourg
 
-Pour connaître les lieux et les horaires, [contactez le secrétariat](/contact/). Il faut être membre de l’association pour participer.
+Pour connaître les lieux et les horaires, [contactez le secrétariat](/contact/).

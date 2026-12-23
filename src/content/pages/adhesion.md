@@ -1,6 +1,6 @@
 ---
 titre: "Adhérer"
-chapeau: "L’adhésion permet de participer aux activités du centre et des groupes en ville."
+chapeau: "L’adhésion permet de participer aux activités du centre."
 description: "Montant des cotisations, virement et formulaire pour adhérer à l’association Bodhicharya France."
 ---
 
