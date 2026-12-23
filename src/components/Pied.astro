@@ -1,0 +1,23 @@
+---
+import c from '../content/donnees/centre.json';
+---
+<footer class="pied">
+  <div class="large">
+    <div>
+      <h2>Bodhicharya France</h2>
+      <address>{c.adresse}<br />{c.ville}</address>
+      <p><a href={`tel:${c.telephone.replace(/ /g, '')}`}>{c.telephone}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a></p>
+    </div>
+    <nav aria-label="Liens utiles">
+      <ul>
+        <li><a href="/agenda/">Prochaines dates</a></li>
+        <li><a href="/premiere-visite/">Venir pour la première fois</a></li>
+        <li><a href="/acces/">Plan d’accès</a></li>
+        <li><a href="/adhesion/">Adhérer</a></li>
+        <li><a href="/faire-un-don/">Faire un don</a></li>
+        <li><a href="/accessibilite/">Accessibilité</a></li>
+        {c.facebook && <li><a href={c.facebook}>Facebook</a></li>}
+      </ul>
+    </nav>
+  </div>
+</footer>

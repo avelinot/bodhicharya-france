@@ -1,0 +1,37 @@
+# Site de Bodhicharya France
+
+Site statique construit avec [Astro](https://astro.build). Node.js 22.23 ou plus récent.
+
+```sh
+npm install
+npm run dev      # site local sur http://localhost:4321
+npm run build    # vérifie le code et les textes, puis crée dist/
+```
+
+## Où modifier quoi
+
+| Contenu | Emplacement |
+| --- | --- |
+| Textes des pages | `src/content/pages/*.md` |
+| Événements de l'agenda | `src/content/evenements/*.md` |
+| Actualités | `src/content/actualites/*.md` |
+| Coordonnées, accroche de l'accueil, IBAN | `src/content/donnees/centre.json` |
+| Tarifs, horaires, cotisations | `src/content/donnees/*.json` |
+| Photos | `src/assets/photos/` |
+| Menu | `src/menu.ts` |
+
+Les textes sont séparés du code pour pouvoir brancher un éditeur (Softr ou Pages CMS).
+La construction s'arrête avec un message si un champ obligatoire manque, comme la description d'une photo.
+
+Un événement marqué `exemple: true` porte l'étiquette « Date d'exemple » et n'a pas de bouton d'inscription.
+Les événements terminés disparaissent de l'agenda.
+
+## À faire avant la mise en ligne
+
+- Remplacer les trois événements d'exemple par les vraies dates.
+- Vérifier avec le centre : tarifs, montants des cotisations (mars 2024), IBAN, délai d'annulation de 72 heures.
+- Ajouter les mentions légales et la politique de confidentialité.
+- Ajouter l'adresse de la page Facebook dans `centre.json`.
+- Vérifier que les documents hébergés sur l'ancien site restent accessibles (formulaire d'adhésion, comptes rendus, statuts).
+- Rediriger les adresses de l'ancien site bodhicharya-france.org.
+- Faire tester le site au lecteur d'écran.

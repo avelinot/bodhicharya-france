@@ -1,0 +1,18 @@
+{
+  "nom": "Bodhicharya France",
+  "sousTitre": "Centre monastique bouddhiste",
+  "adresse": "1, La Bouille",
+  "ville": "88490 Lusse",
+  "telephone": "+33 3 29 51 21 93",
+  "email": "contact@bodhicharya-france.org",
+  "facebook": "",
+  "inscription": "https://bodhicharya.softr.app/inscription-stagiaire",
+  "iban": "FR76 1027 8010 2300 0202 5650 173",
+  "ibanTitulaire": "BODHICHARYA - FRANCE",
+  "ibanBanque": "Crédit Mutuel Parc de la Bruche",
+  "formulaireAdhesion": "https://bodhicharya-france.org/images/bc_docPDF/Formulaires/volet_formulaire_adhesion_2024_web.pdf",
+  "accueil": {
+    "titre": "Étudier et méditer au calme des Vosges",
+    "texte": "Bodhicharya France est un centre bouddhiste de tradition tibétaine, à Lusse, près de Saint-Dié. Il est ouvert à toute personne, bouddhiste ou non."
+  }
+}

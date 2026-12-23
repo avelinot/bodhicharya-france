@@ -1,0 +1,34 @@
+---
+import '@fontsource-variable/alegreya/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/site.css';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+interface Props { titre: string; description: string }
+const { titre, description } = Astro.props;
+const complet = titre === 'Accueil' ? 'Bodhicharya France, centre bouddhiste dans les Vosges' : `${titre} | Bodhicharya France`;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{complet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={complet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="fr_FR" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Entete />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Pied />
+  </body>
+</html>

@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Titre from '../../components/Titre.astro';
+import c from '../../content/donnees/centre.json';
+import { periode, duree } from '../../dates';
+export async function getStaticPaths() {
+  return (await getCollection('evenements')).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+interface Props { e: CollectionEntry<'evenements'> }
+const { e } = Astro.props;
+const d = e.data;
+const { Content } = await render(e);
+const sujet = encodeURIComponent(`Inscription : ${d.titre}`);
+---
+<Base titre={d.titre} description={d.resume}>
+  <Titre titre={d.titre} chapeau={d.resume} />
+  <div class="large corps avec-fiche">
+    <div class="texte">
+      <p><a href="/agenda/">Retour à l’agenda</a></p>
+      {d.photo && <Image src={d.photo.src} alt={d.photo.alt} widths={[400, 800, 1200]} sizes="(max-width: 760px) 95vw, 690px" />}
+      <Content />
+      <h2>Avant de venir</h2>
+      <ul><li><a href="/tarifs/">Tarifs et tarif réduit</a></li><li><a href="/venir/">Horaires et affaires à apporter</a></li><li><a href="/acces/">Plan d’accès et navette</a></li></ul>
+    </div>
+    <section class="encadre fiche" aria-label="Informations et inscription">
+      <dl><div><dt>Dates</dt><dd>{periode(d.debut, d.fin)}</dd></div><div><dt>Durée</dt><dd>{duree(d.debut, d.fin)}</dd></div>
+        {d.enseignant && <div><dt>Enseignant</dt><dd>{d.enseignant}</dd></div>}<div><dt>Formule</dt><dd>{d.type}</dd></div></dl>
+      {d.exemple ? <p><span class="exemple">Date d’exemple</span> L’inscription ouvrira avec les vraies dates.</p> : <p><a class="bouton" href={c.inscription}>S’inscrire en ligne</a></p>}
+      <p>Par téléphone : <a href={`tel:${c.telephone.replace(/ /g, '')}`}>{c.telephone}</a><br />Par email : <a href={`mailto:${c.email}?subject=${sujet}`}>{c.email}</a></p>
+    </section>
+  </div>
+</Base>

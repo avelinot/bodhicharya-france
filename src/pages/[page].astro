@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Titre from '../components/Titre.astro';
+import c from '../content/donnees/centre.json';
+export async function getStaticPaths() {
+  return (await getCollection('pages')).map((p) => ({ params: { page: p.id }, props: { p } }));
+}
+interface Props { p: CollectionEntry<'pages'> }
+const { p } = Astro.props;
+const { Content, headings } = await render(p);
+const parOrdre = (a: { data: { ordre: number } }, b: { data: { ordre: number } }) => a.data.ordre - b.data.ordre;
+const tarifs = p.id === 'tarifs' ? (await getCollection('tarifs')).sort(parOrdre) : [];
+const horaires = p.id === 'venir' ? (await getCollection('horaires')).sort(parOrdre) : [];
+const cotisations = p.id === 'adhesion' ? (await getCollection('cotisations')).sort(parOrdre) : [];
+const sommaire = headings.filter((h) => h.depth === 2);
+const carte = `https://www.openstreetmap.org/search?query=${encodeURIComponent('La Bouille, 88490 Lusse')}`;
+---
+<Base titre={p.data.titre} description={p.data.description}>
+  <Titre titre={p.data.titre} chapeau={p.data.chapeau} />
+  <div class="large corps">
+    {sommaire.length > 2 && (
+      <nav class="sommaire" aria-label="Sur cette page"><p>Sur cette page</p><ul>
+        {tarifs.length > 0 && <li><a href="#grille">Prix</a></li>}
+        {horaires.length > 0 && <li><a href="#horaires">Horaires</a></li>}
+        {sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul></nav>
+    )}
+    <div class="texte">
+      {p.data.photo && <Image src={p.data.photo.src} alt={p.data.photo.alt} widths={[400, 800, 1200]} sizes="(max-width: 760px) 95vw, 690px" loading="eager" />}
+
+      {p.id === 'acces' && (
+        <div class="encadre"><p><strong>{c.nom}</strong><br />{c.adresse}<br />{c.ville}</p>
+        <p><a class="bouton" href={carte}>Ouvrir la carte</a></p></div>
+      )}
+
+      {tarifs.length > 0 && <section aria-labelledby="grille"><h2 id="grille">Prix</h2>
+        {tarifs.map(({ data: t }) => {
+          const reduit = t.lignes.some((l) => l.reduit !== undefined);
+          return <table><caption>{t.titre}{t.precision && <span>{t.precision}</span>}</caption>
+            <thead><tr><th scope="col">Formule</th><th scope="col">{reduit ? 'Tarif plein' : 'Prix'}</th>{reduit && <th scope="col">Tarif réduit</th>}</tr></thead>
+            <tbody>{t.lignes.map((l) => <tr><th scope="row">{l.nom}</th><td>{l.plein} €</td>{reduit && <td>{l.reduit} €</td>}</tr>)}</tbody></table>;
+        })}
+      </section>}
+
+      {horaires.length > 0 && <section aria-labelledby="horaires"><h2 id="horaires">Horaires</h2>
+        {horaires.map(({ data: h }) => <table class="horaires"><caption>{h.titre}{h.note && <span>{h.note}</span>}</caption>
+          <thead><tr><th scope="col">Heure</th><th scope="col">Activité</th></tr></thead>
+          <tbody>{h.lignes.map((l) => <tr><th scope="row">{l.heure}</th><td>{l.quoi}</td></tr>)}</tbody></table>)}
+      </section>}
+
+      <Content />
+
+      {cotisations.length > 0 && <>
+        <table><caption>Cotisation selon le revenu mensuel net<span>Montants approuvés en mars 2024.</span></caption>
+          <thead><tr><th scope="col">Revenu</th><th scope="col">Par an</th><th scope="col">Par mois</th></tr></thead>
+          <tbody>{cotisations.map(({ data: l }) => <tr><th scope="row">{l.revenu}</th><td>{l.annuel} €</td><td>{l.mensuel} €</td></tr>)}</tbody></table>
+        <h2 id="virement">Payer par virement</h2>
+        <p>Indiquez votre nom et le mot « cotisation » dans le libellé.</p>
+        <div class="encadre"><p><strong>{c.ibanTitulaire}</strong><br />{c.ibanBanque}<br />IBAN : <span class="iban">{c.iban}</span></p></div>
+        <p><a class="bouton" href={c.formulaireAdhesion}>Formulaire d’adhésion (PDF)</a></p>
+      </>}
+
+      {p.id === 'faire-un-don' && <div class="encadre"><h2 id="comment">Comment donner</h2>
+        <p>Écrivez ou téléphonez au secrétariat, qui vous indiquera comment faire votre don.</p>
+        <p class="actions"><a class="bouton" href="/contact/">Contacter le secrétariat</a></p></div>}
+      {p.id === 'premiere-visite' && <p class="actions"><a class="bouton" href="/agenda/">Voir les prochaines dates</a><a class="bouton second" href="/contact/">Poser une question</a></p>}
+    </div>
+  </div>
+</Base>

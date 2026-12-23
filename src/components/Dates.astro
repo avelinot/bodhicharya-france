@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { periode, duree, iso } from '../dates';
+interface Props { evenements: CollectionEntry<'evenements'>[]; niveau?: 'h2' | 'h3' }
+const { evenements, niveau: H = 'h2' } = Astro.props;
+---
+{evenements.length ? (
+  <ul class="dates">
+    {evenements.map(({ id, data: e }) => (
+      <li data-fin={iso(e.fin)}>
+        <p class="quand"><time datetime={iso(e.debut)}>{periode(e.debut, e.fin)}</time><span>{duree(e.debut, e.fin)}</span></p>
+        <div>
+          <H><a href={`/agenda/${id}/`}>{e.titre}</a></H>
+          <p class="genre">{e.type}{e.enseignant && `, avec ${e.enseignant}`}{e.exemple && <span class="exemple">Date d’exemple</span>}</p>
+          <p>{e.resume}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+) : <p>Les prochaines dates seront annoncées ici. En attendant, <a href="/contact/">contactez le secrétariat</a>.</p>}
+<script>
+  // Masque un événement terminé depuis la dernière publication du site.
+  const auj = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+  document.querySelectorAll<HTMLElement>('[data-fin]').forEach((e) => { if (e.dataset.fin! < auj) e.hidden = true; });
+</script>

@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { menu } from '../menu';
+const ici = Astro.url.pathname.replace(/\/?$/, '/');
+const actif = (l: string) => (l === '/agenda/' ? ici.startsWith(l) : ici === l);
+---
+<header class="entete">
+  <div class="large">
+    <a class="marque" href="/" aria-current={ici === '/' ? 'page' : undefined}>
+      <Image src={logo} alt="Bodhicharya France, l’éveil du cœur par l’ouverture de l’esprit. Accueil" width={447} loading="eager" />
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Menu principal">
+      <ul class="niveau1">
+        {menu.map((m, i) => (
+          <li>
+            {m.liens ? (
+              <>
+                <button type="button" aria-expanded="false" aria-controls={`sous-menu-${i}`} class:list={{ actif: m.liens.some(([, l]) => actif(l)) }}>
+                  {m.nom}
+                  <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+                </button>
+                <ul id={`sous-menu-${i}`} class="niveau2">
+                  {m.liens.map(([nom, l]) => <li><a href={l} aria-current={actif(l) ? 'page' : undefined}>{nom}</a></li>)}
+                </ul>
+              </>
+            ) : <a href={m.lien} aria-current={actif(m.lien!) ? 'page' : undefined}>{m.nom}</a>}
+          </li>
+        ))}
+        <li><a class="bouton don" href="/faire-un-don/" aria-current={actif('/faire-un-don/') ? 'page' : undefined}>Faire un don</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const entete = document.querySelector<HTMLElement>('.entete')!;
+  const burger = entete.querySelector<HTMLButtonElement>('.burger')!;
+  const groupes = [...entete.querySelectorAll<HTMLButtonElement>('.niveau1 > li > button')];
+  const etat = (b: HTMLButtonElement, ouvert: boolean) => b.setAttribute('aria-expanded', String(ouvert));
+  const ouvert = (b: HTMLButtonElement) => b.getAttribute('aria-expanded') === 'true';
+  const fermer = () => groupes.forEach((b) => etat(b, false));
+
+  burger.addEventListener('click', () => { etat(burger, !ouvert(burger)); fermer(); });
+  groupes.forEach((b) => b.addEventListener('click', () => { const o = ouvert(b); fermer(); etat(b, !o); }));
+  entete.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const b = groupes.find(ouvert) ?? (ouvert(burger) ? burger : undefined);
+    if (b) { etat(b, false); b.focus(); }
+  });
+  // Ferme les sous-menus quand on clique ou que le focus passe ailleurs.
+  document.addEventListener('click', (e) => { if (!entete.contains(e.target as Node)) fermer(); });
+  entete.addEventListener('focusout', (e) => { if (e.relatedTarget && !entete.contains(e.relatedTarget as Node)) { fermer(); etat(burger, false); } });
+</script>

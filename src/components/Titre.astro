@@ -1,0 +1,5 @@
+---
+interface Props { titre: string; chapeau: string }
+const { titre, chapeau } = Astro.props;
+---
+<div class="titre"><div class="large"><h1>{titre}</h1><p>{chapeau}</p></div></div>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "vendredi",
+    "ordre": 1,
+    "titre": "Week-end, arrivée le vendredi soir",
+    "precision": "Arrivée entre 15h30 et 17h30.",
+    "lignes": [
+      {
+        "nom": "Chambre double",
+        "plein": 136,
+        "reduit": 116
+      },
+      {
+        "nom": "Dortoir",
+        "plein": 126,
+        "reduit": 106
+      }
+    ]
+  },
+  {
+    "id": "samedi",
+    "ordre": 2,
+    "titre": "Week-end, arrivée le samedi matin",
+    "precision": "Arrivée entre 8h00 et 8h30.",
+    "lignes": [
+      {
+        "nom": "Chambre double",
+        "plein": 102,
+        "reduit": 82
+      },
+      {
+        "nom": "Dortoir",
+        "plein": 97,
+        "reduit": 77
+      }
+    ]
+  },
+  {
+    "id": "semaine",
+    "ordre": 3,
+    "titre": "Séjour en semaine, par jour",
+    "precision": "Dîner, nuit, petit-déjeuner et déjeuner compris. Ce tarif vaut aussi pour les retraites individuelles.",
+    "lignes": [
+      {
+        "nom": "Chambre double",
+        "plein": 48
+      },
+      {
+        "nom": "Dortoir",
+        "plein": 43
+      }
+    ]
+  },
+  {
+    "id": "journee",
+    "ordre": 4,
+    "titre": "Sans dormir sur place",
+    "lignes": [
+      {
+        "nom": "Journée d’enseignements avec déjeuner",
+        "plein": 34
+      },
+      {
+        "nom": "Déjeuner seul, en semaine",
+        "plein": 14
+      }
+    ]
+  },
+  {
+    "id": "supplements",
+    "ordre": 5,
+    "titre": "Suppléments",
+    "lignes": [
+      {
+        "nom": "Adhésion temporaire de 48 heures",
+        "plein": 5
+      },
+      {
+        "nom": "Location de draps",
+        "plein": 5
+      },
+      {
+        "nom": "Lessive en machine",
+        "plein": 5
+      },
+      {
+        "nom": "Navette depuis ou vers la gare de Saint-Dié",
+        "plein": 5
+      }
+    ]
+  }
+]

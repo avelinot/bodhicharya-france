@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { Picture, Image } from 'astro:assets';
+import jardin from '../assets/photos/centre-jardin.jpg';
+import temple from '../assets/photos/enseignement-au-temple.jpg';
+import vue from '../assets/photos/centre-vue-du-ciel.jpg';
+import rinpoche from '../assets/photos/ringou-rinpoche.jpg';
+import lama from '../assets/photos/lama-tsultrim.jpg';
+import Dates from '../components/Dates.astro';
+import c from '../content/donnees/centre.json';
+import { aVenir, dateLongue } from '../dates';
+const evenements = (await aVenir()).slice(0, 3);
+const [actu] = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base titre="Accueil" description={c.accueil.texte}>
+  <section class="hero">
+    <Picture src={jardin} formats={['webp']} widths={[640, 1100, 1772]} sizes="100vw" alt="Le centre de Lusse, une maison en bois sous des drapeaux de prière, avec son jardin et son étang." loading="eager" fetchpriority="high" />
+    <div class="large"><div class="accroche">
+      <h1>{c.accueil.titre}</h1>
+      <p>{c.accueil.texte}</p>
+      <p class="actions"><a class="bouton" href="/agenda/">Voir les prochaines dates</a><a class="bouton second" href="/premiere-visite/">Venir pour la première fois</a></p>
+    </div></div>
+  </section>
+
+  <section class="bande"><div class="large">
+    <h2>Prochaines retraites</h2>
+    <Dates evenements={evenements} niveau="h3" />
+    <p><a href="/agenda/">Toutes les dates</a></p>
+  </div></section>
+
+  <section class="bande safran"><div class="large deux">
+    <div>
+      <h2>Votre première visite</h2>
+      <p>Il n’est pas nécessaire d’être bouddhiste ni d’avoir déjà médité. Voici l’essentiel pour préparer votre venue.</p>
+      <p><a class="bouton" href="/premiere-visite/">Préparer ma visite</a></p>
+    </div>
+    <dl class="reperes">
+      <div><dt>Méditer un midi</dt><dd>La méditation de 12h00 est ouverte à tous en semaine. Prévenez le secrétariat pour rester déjeuner.</dd></div>
+      <div><dt>Adhérer pour 48 heures</dt><dd>L’adhésion temporaire coûte 5 € et suffit pour un premier week-end.</dd></div>
+      <div><dt>Venir en train</dt><dd>La gare TGV de Saint-Dié est à 18 km. Une navette est possible sur demande.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="bande"><div class="large deux">
+    <Image src={temple} widths={[400, 800, 1200]} sizes="(max-width: 760px) 95vw, 580px" alt="Une assemblée nombreuse assise dans le temple aux colonnes jaunes, face à deux enseignants." />
+    <div><h2>Un lieu pour pratiquer ensemble</h2>
+      <p>Des méditations ouvertes à tous rythment chaque journée, le matin, à midi et le soir. Le centre organise aussi des week-ends de pratique, des enseignements mensuels et des retraites, et peut accueillir 50 personnes.</p>
+      <p><a href="/le-centre/">Découvrir le centre</a></p></div>
+  </div></section>
+
+  <section class="bande pale"><div class="large">
+    <h2>Les enseignants</h2>
+    <div class="deux enseignants">
+      <article><Image src={rinpoche} alt="" width={360} height={360} /><div><h3><a href="/ringou-rinpoche/">Ringou Rinpoché</a></h3><p>Maître de la lignée Kagyupa né au Tibet en 1952, il est l’autorité spirituelle du centre et enseigne en Asie et en Occident depuis 1990.</p></div></article>
+      <article><Image src={lama} alt="" width={360} height={360} position="right" /><div><h3><a href="/lama-tsultrim/">Lama Tsultrim</a></h3><p>Moine depuis 1985, il dirige le centre et y réside. Il enseigne directement en français, avec des exemples tirés du quotidien.</p></div></article>
+    </div>
+    {actu && <p class="actu"><strong>Actualité du {dateLongue(actu.data.date)} :</strong> <a href={`/actualites/#${actu.id}`}>{actu.data.titre}</a></p>}
+  </div></section>
+
+  <section class="bande grenat"><div class="large deux">
+    <Image src={vue} widths={[400, 800, 1200]} sizes="(max-width: 760px) 95vw, 580px" alt="Le centre vu du ciel, au milieu d’une prairie bordée de forêt et de hauts drapeaux colorés." />
+    <div><h2>Faire vivre le centre</h2><p>Les dons paient les charges du centre et aident les moines et les nonnes qui y résident.</p>
+    <p class="actions"><a class="bouton clair" href="/faire-un-don/">Faire un don</a><a class="bouton second" href="/adhesion/">Adhérer à l’association</a></p></div>
+  </div></section>
+</Base>

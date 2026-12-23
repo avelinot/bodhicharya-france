@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Titre from '../components/Titre.astro';
+import { dateLongue, iso } from '../dates';
+const liste = await Promise.all((await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).map(async (a) => ({ a, ...(await render(a)) })));
+---
+<Base titre="Actualités" description="Les nouvelles du centre et de l’association Bodhicharya France.">
+  <Titre titre="Actualités" chapeau="Les nouvelles du centre et de l’association." />
+  <div class="large corps"><div class="texte">
+    {liste.length ? liste.map(({ a, Content }) => (
+      <article id={a.id}><h2>{a.data.titre}</h2><p><time datetime={iso(a.data.date)}>{dateLongue(a.data.date)}</time></p>
+        {a.data.photo && <Image src={a.data.photo.src} alt={a.data.photo.alt} widths={[400, 800, 1200]} sizes="(max-width: 760px) 95vw, 690px" />}<Content /></article>
+    )) : <p>Aucune actualité pour le moment. Les prochaines activités sont dans <a href="/agenda/">l’agenda</a>.</p>}
+  </div></div>
+</Base>

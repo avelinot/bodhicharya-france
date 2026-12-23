@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Titre from '../../components/Titre.astro';
+import Dates from '../../components/Dates.astro';
+import { aVenir } from '../../dates';
+const evenements = await aVenir();
+---
+<Base titre="Agenda et retraites" description="Les prochaines retraites, week-ends de pratique et stages d’étude au centre Bodhicharya France, dans les Vosges.">
+  <Titre titre="Agenda et retraites" chapeau="Enseignements, étude du Dharma et méditation silencieuse au centre de Lusse." />
+  <div class="large corps"><div class="pleine">
+    <Dates evenements={evenements} />
+    <div class="encadre"><h2>Venir en dehors des stages</h2>
+      <p>Le centre accueille aussi des séjours et des retraites individuelles, du mardi au dimanche.</p>
+      <p class="actions"><a class="bouton" href="/venir/">Conditions de séjour</a><a class="bouton second" href="/contact/">Contacter le secrétariat</a></p></div>
+  </div></div>
+</Base>

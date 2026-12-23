@@ -1,0 +1,78 @@
+[
+  {
+    "id": "semaine",
+    "ordre": 1,
+    "titre": "En semaine, du mercredi au vendredi",
+    "note": "La matinée est réservée à la pratique personnelle et à l’étude, l’après-midi aux activités du centre.",
+    "lignes": [
+      {
+        "heure": "6h30",
+        "quoi": "Petit-déjeuner"
+      },
+      {
+        "heure": "7h30",
+        "quoi": "Méditation"
+      },
+      {
+        "heure": "12h00",
+        "quoi": "Méditation"
+      },
+      {
+        "heure": "12h30",
+        "quoi": "Déjeuner"
+      },
+      {
+        "heure": "18h00",
+        "quoi": "Méditation"
+      },
+      {
+        "heure": "18h30",
+        "quoi": "Dîner"
+      }
+    ]
+  },
+  {
+    "id": "samedi",
+    "ordre": 2,
+    "titre": "Week-end de pratique, le samedi",
+    "note": "Le silence dure du samedi 18h00 au dimanche 8h00. Le dimanche suit la même matinée, puis la session commence à 14h30 et le week-end se termine vers 16h00.",
+    "lignes": [
+      {
+        "heure": "6h30",
+        "quoi": "Lever"
+      },
+      {
+        "heure": "7h00",
+        "quoi": "Méditation"
+      },
+      {
+        "heure": "8h00",
+        "quoi": "Petit-déjeuner"
+      },
+      {
+        "heure": "9h00",
+        "quoi": "Session"
+      },
+      {
+        "heure": "11h00",
+        "quoi": "Lekor, la méditation en action"
+      },
+      {
+        "heure": "12h30",
+        "quoi": "Déjeuner"
+      },
+      {
+        "heure": "15h00",
+        "quoi": "Session"
+      },
+      {
+        "heure": "18h00",
+        "quoi": "Méditation et début du silence"
+      },
+      {
+        "heure": "18h45",
+        "quoi": "Dîner"
+      }
+    ]
+  }
+]
