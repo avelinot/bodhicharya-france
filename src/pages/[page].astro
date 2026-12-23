@@ -16,7 +16,9 @@ const tarifs = p.id === 'tarifs' ? (await getCollection('tarifs')).sort(parOrdre
 const horaires = p.id === 'venir' ? (await getCollection('horaires')).sort(parOrdre) : [];
 const cotisations = p.id === 'adhesion' ? (await getCollection('cotisations')).sort(parOrdre) : [];
 const sommaire = headings.filter((h) => h.depth === 2);
-const carte = `https://www.openstreetmap.org/search?query=${encodeURIComponent('La Bouille, 88490 Lusse')}`;
+const lieu = encodeURIComponent(`${c.nom}, ${c.adresse}, ${c.ville}`);
+const carte = `https://www.google.com/maps?q=${lieu}&hl=fr&z=11&output=embed`;
+const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
 ---
 <Base titre={p.data.titre} description={p.data.description}>
   <Titre titre={p.data.titre} chapeau={p.data.chapeau} />
@@ -32,8 +34,11 @@ const carte = `https://www.openstreetmap.org/search?query=${encodeURIComponent('
       {p.data.photo && <Image src={p.data.photo.src} alt={p.data.photo.alt} widths={[400, 800, 1200]} sizes="(max-width: 760px) 95vw, 690px" loading="eager" />}
 
       {p.id === 'acces' && (
-        <div class="encadre"><p><strong>{c.nom}</strong><br />{c.adresse}<br />{c.ville}</p>
-        <p><a class="bouton" href={carte}>Ouvrir la carte</a></p></div>
+        <div class="plan">
+          <iframe src={carte} title="Carte Google Maps du centre à Lusse" loading="lazy" allowfullscreen></iframe>
+          <div><p><strong>{c.nom}</strong><br />{c.adresse}, {c.ville}</p>
+          <p><a class="bouton" href={itineraire}>Calculer mon itinéraire</a></p></div>
+        </div>
       )}
 
       {tarifs.length > 0 && <section aria-labelledby="grille"><h2 id="grille">Prix</h2>

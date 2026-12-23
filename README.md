@@ -33,5 +33,6 @@ Les événements terminés disparaissent de l'agenda.
 - Ajouter les mentions légales et la politique de confidentialité.
 - Ajouter l'adresse de la page Facebook dans `centre.json`.
 - Vérifier que les documents hébergés sur l'ancien site restent accessibles (formulaire d'adhésion, comptes rendus, statuts).
+- Recueillir l'accord du visiteur avant de charger la carte Google Maps de la page Plan d'accès (cookies).
 - Rediriger les adresses de l'ancien site bodhicharya-france.org.
 - Faire tester le site au lecteur d'écran.
