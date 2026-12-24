@@ -7,4 +7,4 @@ photo:
   alt: "L’autel sculpté du temple, avec une statue dorée du Bouddha et des fleurs."
 ---
 
-Ceci est un exemple de nouvelle, à remplacer par une vraie. Quelques lignes suffisent : le thème de la retraite, l’ambiance, un remerciement aux participants.
+Ceci est un exemple d’actualité, à remplacer par une vraie. Quelques lignes suffisent : le thème de la retraite, l’ambiance, un remerciement aux participants.

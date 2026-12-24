@@ -24,11 +24,11 @@ const nouvelles = (await getCollection('actualites')).sort((a, b) => +b.data.dat
   </section>
 
   {nouvelles.length > 0 && <section class="bande"><div class="large">
-    <h2>Nouvelles du centre</h2>
+    <h2>Actualités</h2>
     <ul class="nouvelles" role="list">
       {nouvelles.map(({ id, data: n }) => <li>{n.photo && <Image src={n.photo.src} alt="" widths={[400, 800]} sizes="(max-width: 640px) 92vw, 380px" />}<p><time datetime={iso(n.date)}>{dateLongue(n.date)}</time></p><h3><a href={`/actualites/#${id}`}>{n.titre}</a></h3><p>{n.resume}</p></li>)}
     </ul>
-    <p><a href="/actualites/">Toutes les nouvelles</a></p>
+    <p><a href="/actualites/">Toutes les actualités</a></p>
   </div></section>}
 
   <section class="bande"><div class="large">
