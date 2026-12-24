@@ -27,6 +27,8 @@ Chaque événement peut indiquer `niveau` (pour qui) et `inscription` (adresse d
 Les groupes en ville et leur prochaine date sont dans `src/content/donnees/groupes.json`. Une date passée disparaît.
 Les fermetures du centre sont dans `centre.json`, à mettre à jour avec chaque calendrier.
 
+Les trois dernières actualités s'affichent sur l'accueil, dans « Nouvelles du centre ». Le bloc disparaît quand il n'y en a pas.
+
 Un événement marqué `exemple: true` porte l'étiquette « Date d'exemple » et n'a pas de bouton d'inscription.
 Les événements terminés disparaissent de l'agenda.
 

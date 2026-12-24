@@ -9,9 +9,9 @@ import rinpoche from '../assets/photos/ringou-rinpoche.jpg';
 import lama from '../assets/photos/lama-tsultrim.jpg';
 import Dates from '../components/Dates.astro';
 import c from '../content/donnees/centre.json';
-import { aVenir, dateLongue } from '../dates';
+import { aVenir, dateLongue, iso } from '../dates';
 const evenements = (await aVenir()).slice(0, 3);
-const [actu] = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date);
+const nouvelles = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
 <Base titre="Accueil" description={c.accueil.texte}>
   <section class="hero">
@@ -28,6 +28,14 @@ const [actu] = (await getCollection('actualites')).sort((a, b) => +b.data.date -
     <Dates evenements={evenements} niveau="h3" />
     <p><a href="/agenda/">Toutes les dates</a></p>
   </div></section>
+
+  {nouvelles.length > 0 && <section class="bande"><div class="large">
+    <h2>Nouvelles du centre</h2>
+    <ul class="nouvelles">
+      {nouvelles.map(({ id, data: n }) => <li><p><time datetime={iso(n.date)}>{dateLongue(n.date)}</time></p><h3><a href={`/actualites/#${id}`}>{n.titre}</a></h3><p>{n.resume}</p></li>)}
+    </ul>
+    <p><a href="/actualites/">Toutes les nouvelles</a></p>
+  </div></section>}
 
   <section class="bande safran"><div class="large deux">
     <div>
@@ -55,7 +63,6 @@ const [actu] = (await getCollection('actualites')).sort((a, b) => +b.data.date -
       <article><Image src={rinpoche} alt="" width={360} height={360} /><div><h3><a href="/ringou-rinpoche/">Ringou Rinpoché</a></h3><p>Maître de la lignée Kagyupa né au Tibet en 1952, il est l’autorité spirituelle du centre et enseigne en Asie et en Occident depuis 1990.</p></div></article>
       <article><Image src={lama} alt="" width={360} height={360} position="right" /><div><h3><a href="/lama-tsultrim/">Lama Tsultrim</a></h3><p>Moine depuis 1985, il dirige le centre et y réside. Il enseigne directement en français, avec des exemples tirés du quotidien.</p></div></article>
     </div>
-    {actu && <p class="actu"><strong>Actualité du {dateLongue(actu.data.date)} :</strong> <a href={`/actualites/#${actu.id}`}>{actu.data.titre}</a></p>}
   </div></section>
 
   <section class="bande grenat"><div class="large deux">
