@@ -1,5 +1,8 @@
+/* Le zéro d'Atkinson Hyperlegible est barré, sans variante : tous les chiffres viennent de Source Sans 3. */
+@font-face{font-family:'Chiffres';font-style:normal;font-weight:200 900;font-display:swap;unicode-range:U+0030-0039;
+  src:url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2') format('woff2-variations')}
 :root{color-scheme:light;--grenat:#7d0f14;--nuit:#3b0a10;--safran:#f4b81c;--safran-pale:#ffe9ae;--encre:#2a1219;--doux:#66474f;--fond:#fff;--trait:#dcc9cd;
-  --titre:'Alegreya Variable',Georgia,serif;--corps:'Atkinson Hyperlegible Next Variable',Verdana,sans-serif}
+  --titre:'Alegreya Variable',Georgia,serif;--corps:'Chiffres','Atkinson Hyperlegible Next Variable',Verdana,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:1rem}
 body{margin:0;background:var(--fond);color:var(--encre);font:1.0625rem/1.6 var(--corps);overflow-x:clip}
