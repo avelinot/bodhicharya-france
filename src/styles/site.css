@@ -76,3 +76,4 @@ label{display:block;font-weight:700;margin-bottom:.3rem}input,select,textarea{wi
 @media(max-width:640px){.dates li{grid-template-columns:1fr}.accroche .bouton{width:100%;text-align:center}.exemple{margin-left:0;margin-right:.4rem}.genre .exemple{display:table;margin-top:.3rem}}
 @media print{.entete nav,.burger,.paysage,.pied nav{display:none}}
 .videos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem}.videos.une-grande>:first-child{grid-column:1/-1}.videos iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:var(--nuit)}.videos p{margin:.6rem 0 0}
+#email-aide{color:var(--doux);font-size:1rem}#suite:not(:empty){padding:.8rem 1rem;border-left:4px solid var(--doux);background:var(--safran-pale)}#suite.echec{border-color:var(--grenat);font-weight:700}[aria-disabled=true]{opacity:.65}

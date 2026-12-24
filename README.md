@@ -46,3 +46,14 @@ Les événements terminés disparaissent de l'agenda.
 - Recueillir l'accord du visiteur avant de charger la carte Google Maps de la page Plan d'accès et les vidéos YouTube (cookies).
 - Rediriger les adresses de l'ancien site bodhicharya-france.org.
 - Faire tester le site au lecteur d'écran.
+
+## Formulaire de contact
+
+`public/contact.php` envoie les messages. Il lit `contact-config.php`, à placer sur le serveur dans `public_html` (l'offre Agency ne permet pas d'écrire au-dessus). Ce fichier ne va jamais dans le dépôt. Il n'affiche rien si on l'ouvre dans un navigateur :
+
+```php
+<?php
+return ['vers' => 'adresse qui reçoit', 'de' => 'adresse d’envoi du même domaine'];
+```
+
+Avant la mise en ligne : remplacer `mail()` par un envoi SMTP avec la boîte contact@ (OVH), et mettre l'adresse du secrétariat dans `vers`.

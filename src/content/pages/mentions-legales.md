@@ -28,7 +28,7 @@ Les pages [Vidéos et enregistrements](/archives/) et [Le centre monastique](/le
 
 ## Données personnelles
 
-Le formulaire de contact prépare un email dans votre propre messagerie : le site n’enregistre pas votre message. Le secrétariat reçoit seulement ce que vous choisissez d’envoyer.
+Le formulaire de contact envoie au secrétariat, par email, votre nom si vous l’indiquez, votre adresse email, le sujet et votre message. Ces informations servent seulement à vous répondre. Le site n’en garde pas de copie. Pour éviter les envois abusifs, il conserve une empreinte technique de votre adresse IP.
 
 Pour consulter, corriger ou faire effacer les informations que l’association possède sur vous, [écrivez au secrétariat](/contact/).
 
