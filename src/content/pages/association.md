@@ -9,6 +9,8 @@ photo:
 
 L’association est placée sous l’autorité spirituelle du Vénérable Ringou Tulkou Rinpoché. Elle est membre de l’Union Bouddhiste de France.
 
+[Adhérer à l’association](/adhesion/)
+
 ## Quelques repères
 
 - **1997 :** implantation à Strasbourg
