@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Titre from '../../components/Titre.astro';
 import Dates from '../../components/Dates.astro';
+import c from '../../content/donnees/centre.json';
 import { aVenir } from '../../dates';
 const evenements = await aVenir();
 ---
@@ -9,6 +10,7 @@ const evenements = await aVenir();
   <Titre titre="Agenda et retraites" chapeau="Enseignements, étude du Dharma et méditation silencieuse au centre de Lusse." />
   <div class="large corps"><div class="pleine">
     <Dates evenements={evenements} />
+    {c.fermetures && <p><strong>Fermeture du centre :</strong> {c.fermetures}</p>}
     <div class="encadre"><h2>Venir en dehors des stages</h2>
       <p>Le centre accueille aussi des séjours et des retraites individuelles, du mardi au dimanche.</p>
       <p class="actions"><a class="bouton" href="/venir/">Conditions de séjour</a><a class="bouton second" href="/contact/">Contacter le secrétariat</a></p></div>

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "belfort",
+    "ordre": 1,
+    "ville": "Belfort",
+    "lieu": "Maison de quartier des Glacis du Château",
+    "adresse": "22 avenue de la Laurencie, 90000 Belfort",
+    "heure": "19h30",
+    "prochaine": "2027-01-14"
+  },
+  {
+    "id": "colmar",
+    "ordre": 2,
+    "ville": "Colmar",
+    "lieu": "Centre Zen",
+    "adresse": "20 rue d’Agen, 68000 Colmar",
+    "heure": "19h00",
+    "prochaine": "2027-01-26"
+  },
+  {
+    "id": "epinal",
+    "ordre": 3,
+    "ville": "Épinal",
+    "lieu": "Micro-crèche Câlins Doudou",
+    "adresse": "22 allée du Général de Reffye, 88000 Épinal",
+    "heure": "20h00",
+    "prochaine": "2027-01-12"
+  },
+  {
+    "id": "meudon",
+    "ordre": 4,
+    "ville": "Meudon",
+    "lieu": "Chez un membre du groupe, à Meudon-la-Forêt",
+    "adresse": "Adresse à demander au secrétariat",
+    "heure": "19h00",
+    "prochaine": "2027-01-20",
+    "note": "Méditation en groupe chaque mercredi à 19h00."
+  },
+  {
+    "id": "mulhouse",
+    "ordre": 5,
+    "ville": "Mulhouse",
+    "lieu": "Passerelle de la Doller",
+    "adresse": "31-33 rue Principale, 68950 Reiningue",
+    "heure": "20h00",
+    "prochaine": "2027-01-27"
+  },
+  {
+    "id": "nancy",
+    "ordre": 6,
+    "ville": "Nancy",
+    "lieu": "Dojo Zen",
+    "adresse": "30 rue Christian Pfister, 54000 Nancy",
+    "heure": "20h00",
+    "prochaine": "2027-01-19"
+  },
+  {
+    "id": "strasbourg",
+    "ordre": 7,
+    "ville": "Strasbourg",
+    "lieu": "Centre Zen",
+    "adresse": "21 rue des Magasins, 67000 Strasbourg",
+    "heure": "19h00",
+    "prochaine": "2027-01-28"
+  },
+  {
+    "id": "lusse",
+    "ordre": 8,
+    "ville": "Lusse, au centre",
+    "lieu": "Centre Bodhicharya France",
+    "adresse": "1, La Bouille, 88490 Lusse",
+    "heure": "20h00",
+    "prochaine": "2027-01-13"
+  }
+]

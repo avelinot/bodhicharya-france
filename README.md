@@ -23,16 +23,22 @@ npm run build    # vérifie le code et les textes, puis crée dist/
 Les textes sont séparés du code pour pouvoir brancher un éditeur (Softr ou Pages CMS).
 La construction s'arrête avec un message si un champ obligatoire manque, comme la description d'une photo.
 
+Chaque événement peut indiquer `niveau` (pour qui) et `inscription` (adresse du formulaire). Sans `inscription`, la page renvoie vers le secrétariat.
+Les groupes en ville et leur prochaine date sont dans `src/content/donnees/groupes.json`. Une date passée disparaît.
+Les fermetures du centre sont dans `centre.json`, à mettre à jour avec chaque calendrier.
+
 Un événement marqué `exemple: true` porte l'étiquette « Date d'exemple » et n'a pas de bouton d'inscription.
 Les événements terminés disparaissent de l'agenda.
 
 ## À faire avant la mise en ligne
 
-- Remplacer les trois événements d'exemple par les vraies dates.
+- Relier l'inscription en ligne (Softr) aux vraies dates de l'agenda.
+- Vérifier avec le centre la règle d'adhésion pour les groupes en ville.
+- Remettre en ligne les statuts et comptes rendus, dont les pages sont vides sur l'ancien site.
 - Vérifier avec le centre : tarifs, montants des cotisations (mars 2024), IBAN, délai d'annulation de 72 heures.
 - Ajouter les mentions légales et la politique de confidentialité.
 - Ajouter l'adresse de la page Facebook dans `centre.json`.
-- Vérifier que les documents hébergés sur l'ancien site restent accessibles (formulaire d'adhésion, comptes rendus, statuts).
+- Vérifier que les documents hébergés sur l'ancien site restent accessibles (comptes rendus, statuts).
 - Recueillir l'accord du visiteur avant de charger la carte Google Maps de la page Plan d'accès (cookies).
 - Rediriger les adresses de l'ancien site bodhicharya-france.org.
 - Faire tester le site au lecteur d'écran.

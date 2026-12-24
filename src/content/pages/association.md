@@ -28,6 +28,4 @@ L’association a ensuite acquis la propriété de Lusse, où se déroulent ses 
 
 ## Documents
 
-- [Comptes rendus des assemblées générales](https://bodhicharya-france.org/index.php/archives/28-compte-rendu-des-assemblees-generales)
-- [Comptes rendus des conseils d’administration](https://bodhicharya-france.org/index.php/archives/29-compte-rendu-des-conseils-dadministration)
-- [Statuts de l’association](https://bodhicharya-france.org/index.php/archives/30-les-statuts-de-bodhicharya-france)
+Les statuts et les comptes rendus des assemblées générales et des conseils d’administration sont disponibles [auprès du secrétariat](/contact/).

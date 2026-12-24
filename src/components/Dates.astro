@@ -13,6 +13,7 @@ const { evenements, niveau: H = 'h2' } = Astro.props;
           <H><a href={`/agenda/${id}/`}>{e.titre}</a></H>
           <p class="genre">{e.type}{e.enseignant && `, avec ${e.enseignant}`}{e.exemple && <span class="exemple">Date d’exemple</span>}</p>
           <p>{e.resume}</p>
+          {e.niveau && <p class="niveau"><strong>Pour qui :</strong> {e.niveau}.</p>}
         </div>
       </li>
     ))}

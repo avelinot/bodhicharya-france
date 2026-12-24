@@ -1,15 +1,15 @@
 ---
 titre: "Pratiquer en ville"
-chapeau: "Des groupes de pratique, les tcheulings ou « jardins du Dharma », se réunissent dans sept villes."
-description: "Les groupes de méditation de Bodhicharya France à Colmar, Meudon, Montbéliard, Mulhouse, Nancy, Pont-à-Mousson et Strasbourg."
+chapeau: "Des groupes de pratique, les tcheulings ou « jardins du Dharma », se réunissent dans sept villes et au centre de Lusse."
+description: "Les groupes de méditation de Bodhicharya France à Belfort, Colmar, Épinal, Meudon, Mulhouse, Nancy et Strasbourg : lieux, horaires et dates."
 ---
 
-- Colmar
-- Meudon
-- Montbéliard
-- Mulhouse
-- Nancy
-- Pont-à-Mousson
-- Strasbourg
+## Comment se passe une soirée
 
-Pour connaître les lieux et les horaires, [contactez le secrétariat](/contact/).
+Une fois par mois, un moine du centre vient guider une soirée dans chaque groupe. Elle commence par une méditation guidée, suivie d’une heure d’enseignement et d’un temps de questions. Elle se termine autour d’une tasse de thé.
+
+Les participants font une offrande libre à l’enseignant.
+
+## Participer
+
+Pour rejoindre un groupe ou confirmer une date, [contactez le secrétariat](/contact/). Il vous mettra en relation avec le responsable du groupe le plus proche de chez vous.

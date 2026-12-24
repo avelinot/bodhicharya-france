@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Titre from '../components/Titre.astro';
+import Groupes from '../components/Groupes.astro';
 import c from '../content/donnees/centre.json';
 export async function getStaticPaths() {
   return (await getCollection('pages')).map((p) => ({ params: { page: p.id }, props: { p } }));
@@ -55,6 +56,8 @@ const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
           <thead><tr><th scope="col">Heure</th><th scope="col">Activité</th></tr></thead>
           <tbody>{h.lignes.map((l) => <tr><th scope="row">{l.heure}</th><td>{l.quoi}</td></tr>)}</tbody></table>)}
       </section>}
+
+      {p.id === 'pratiquer-en-ville' && <Groupes />}
 
       <Content />
 

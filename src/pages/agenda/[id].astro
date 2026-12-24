@@ -27,8 +27,8 @@ const sujet = encodeURIComponent(`Inscription : ${d.titre}`);
     </div>
     <section class="encadre fiche" aria-label="Informations et inscription">
       <dl><div><dt>Dates</dt><dd>{periode(d.debut, d.fin)}</dd></div><div><dt>Durée</dt><dd>{duree(d.debut, d.fin)}</dd></div>
-        {d.enseignant && <div><dt>Enseignant</dt><dd>{d.enseignant}</dd></div>}<div><dt>Formule</dt><dd>{d.type}</dd></div></dl>
-      {d.exemple ? <p><span class="exemple">Date d’exemple</span> L’inscription ouvrira avec les vraies dates.</p> : <p><a class="bouton" href={c.inscription}>S’inscrire en ligne</a></p>}
+        {d.enseignant && <div><dt>Enseignant</dt><dd>{d.enseignant}</dd></div>}<div><dt>Formule</dt><dd>{d.type}</dd></div>{d.niveau && <div><dt>Pour qui</dt><dd>{d.niveau}</dd></div>}</dl>
+      {d.exemple ? <p><span class="exemple">Date d’exemple</span> L’inscription ouvrira avec les vraies dates.</p> : d.inscription ? <p><a class="bouton" href={d.inscription}>S’inscrire en ligne</a></p> : <p>Pour vous inscrire ou poser une question, contactez le secrétariat.</p>}
       <p>Par téléphone : <a href={`tel:${c.telephone.replace(/ /g, '')}`}>{c.telephone}</a><br />Par email : <a href={`mailto:${c.email}?subject=${sujet}`}>{c.email}</a></p>
     </section>
   </div>

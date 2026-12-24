@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import { dateLongue, iso } from '../dates';
+const groupes = (await getCollection('groupes')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+<h2 id="groupes">Lieux et prochaines dates</h2>
+<ul class="groupes">
+  {groupes.map(({ data: g }) => (
+    <li>
+      <h3>{g.ville}</h3>
+      <p>{g.lieu}<br />{g.adresse}</p>
+      <p>Une soirée par mois, à {g.heure}.{g.prochaine && <span data-fin={iso(g.prochaine)}> Prochaine date : <strong>le <time datetime={iso(g.prochaine)}>{dateLongue(g.prochaine)}</time></strong>.</span>}</p>
+      {g.note && <p>{g.note}</p>}
+    </li>
+  ))}
+</ul>
+<script>
+  // Masque une date passée depuis la dernière publication du site.
+  const auj = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+  document.querySelectorAll<HTMLElement>('.groupes [data-fin]').forEach((e) => { if (e.dataset.fin! < auj) e.hidden = true; });
+</script>

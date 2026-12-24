@@ -27,6 +27,8 @@ const evenements = defineCollection({
     enseignant: z.string().optional(),
     resume: z.string(),
     photo: photo(c),
+    niveau: z.string().optional(),
+    inscription: z.url().optional(),
     exemple: z.boolean().default(false),
   }),
 });
@@ -61,4 +63,17 @@ const cotisations = defineCollection({
   schema: z.object({ ordre: z.number(), revenu: z.string(), annuel: z.number(), mensuel: z.number() }),
 });
 
-export const collections = { pages, evenements, actualites, tarifs, horaires, cotisations };
+const groupes = defineCollection({
+  loader: file('./src/content/donnees/groupes.json'),
+  schema: z.object({
+    ordre: z.number(),
+    ville: z.string(),
+    lieu: z.string(),
+    adresse: z.string(),
+    heure: z.string(),
+    prochaine: z.coerce.date().optional(),
+    note: z.string().optional(),
+  }),
+});
+
+export const collections = { groupes, pages, evenements, actualites, tarifs, horaires, cotisations };

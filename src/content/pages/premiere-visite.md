@@ -9,7 +9,7 @@ photo:
 
 ## Choisir son moment
 
-Le plus simple est de venir pour un week-end de pratique, annoncé dans [l’agenda](/agenda/). En semaine, vous pouvez aussi participer à la méditation de 12h00 et rester déjeuner, à condition de prévenir le secrétariat.
+Le week-end d’introduction à l’enseignement bouddhiste et à la méditation s’adresse particulièrement aux personnes qui ont peu ou pas d’expérience. Les dates sont dans [l’agenda](/agenda/). Pour les autres week-ends, regardez le [niveau demandé](/cycles/). En semaine, vous pouvez aussi participer à la méditation de 12h00 et rester déjeuner, à condition de prévenir le secrétariat.
 
 ## Réserver et adhérer
 
