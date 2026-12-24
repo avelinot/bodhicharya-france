@@ -34,6 +34,7 @@ Les événements terminés disparaissent de l'agenda.
 
 ## À faire avant la mise en ligne
 
+- Retirer ou remplacer la nouvelle fictive `src/content/actualites/derniere-retraite-exemple.md`, et vérifier les deux autres avec le centre.
 - Relier l'inscription en ligne (Softr) aux vraies dates de l'agenda.
 - Vérifier avec le centre la règle d'adhésion pour les groupes en ville.
 - Remettre en ligne les statuts et comptes rendus, dont les pages sont vides sur l'ancien site.
