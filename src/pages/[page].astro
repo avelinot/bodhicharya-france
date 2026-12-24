@@ -67,7 +67,7 @@ const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
       <Content />
 
       {cotisations.length > 0 && <>
-        <table><caption>Cotisation selon le revenu mensuel net<span>Montants approuvés en mars 2024.</span></caption>
+        <table><caption>Cotisation selon le revenu mensuel net</caption>
           <thead><tr><th scope="col">Revenu</th><th scope="col">Par an</th><th scope="col">Par mois</th></tr></thead>
           <tbody>{cotisations.map(({ data: l }) => <tr><th scope="row">{l.revenu}</th><td>{l.annuel} €</td><td>{l.mensuel} €</td></tr>)}</tbody></table>
         <h2 id="virement">Payer par virement</h2>
