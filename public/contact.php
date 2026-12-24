@@ -62,7 +62,7 @@ if ($texte === '' || mb_strlen($texte) > 5000) {
 }
 
 $config = @include __DIR__ . '/contact-config.php';
-if (!is_array($config) || empty($config['vers']) || empty($config['de'])) {
+if (!is_array($config) || empty($config['vers']) || empty($config['de']) || empty($config['smtp']) || empty($config['motdepasse'])) {
     error_log('contact.php : contact-config.php manque ou est incomplet');
     repondre(503, 'Le formulaire ne marche pas pour le moment. Écrivez-nous ou appelez-nous avec les coordonnées de la page Contact.');
 }
@@ -79,20 +79,37 @@ if (count($recents) >= MAX_PAR_HEURE) {
 
 $corps = "Message envoyé depuis le site.\n\nNom : " . ($nom !== '' ? $nom : 'non indiqué')
     . "\nEmail : $email\nSujet : $sujet\n\n$texte\n";
-$envoye = mail(
-    $config['vers'],
-    entete("[Site] $sujet"),
+$message = implode("\r\n", [
+    'Date: ' . date(DATE_RFC2822),
+    'Message-ID: <' . bin2hex(random_bytes(16)) . strrchr($config['de'], '@') . '>',
+    'From: ' . entete('Site Bodhicharya France') . " <{$config['de']}>",
+    "To: <{$config['vers']}>",
+    "Reply-To: <$email>",
+    'Subject: ' . entete("[Site] $sujet"),
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+    '',
     chunk_split(base64_encode($corps)),
-    [
-        'From' => entete('Site Bodhicharya France') . " <{$config['de']}>",
-        'Reply-To' => $email,
-        'MIME-Version' => '1.0',
-        'Content-Type' => 'text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding' => 'base64',
-    ],
-);
-if (!$envoye) {
-    error_log('contact.php : mail() a échoué');
+]);
+// Envoi par la vraie boîte mail : la fonction mail() ne marche pas sur cet hébergement.
+$flux = fopen('php://temp', 'r+');
+fwrite($flux, $message);
+rewind($flux);
+$envoi = curl_init($config['smtp']);
+curl_setopt_array($envoi, [
+    CURLOPT_USERNAME => $config['de'],
+    CURLOPT_PASSWORD => $config['motdepasse'],
+    CURLOPT_MAIL_FROM => "<{$config['de']}>",
+    CURLOPT_MAIL_RCPT => ["<{$config['vers']}>"],
+    CURLOPT_UPLOAD => true,
+    CURLOPT_INFILE => $flux,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CONNECTTIMEOUT => 10,
+    CURLOPT_TIMEOUT => 20,
+]);
+if (curl_exec($envoi) === false) {
+    error_log('contact.php : envoi refusé, ' . curl_error($envoi));
     repondre(502, 'Le message n’est pas parti. Écrivez-nous ou appelez-nous avec les coordonnées de la page Contact.');
 }
 @file_put_contents($fichier, implode("\n", [...$recents, time()]), LOCK_EX);

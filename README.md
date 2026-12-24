@@ -53,7 +53,16 @@ Les événements terminés disparaissent de l'agenda.
 
 ```php
 <?php
-return ['vers' => 'adresse qui reçoit', 'de' => 'adresse d’envoi du même domaine'];
+return [
+    // Adresse qui reçoit les messages :
+    'vers' => '',
+    // Boîte mail qui les envoie, son serveur et son mot de passe :
+    'de' => '',
+    'smtp' => 'smtps://ssl0.ovh.net:465',
+    'motdepasse' => '',
+];
 ```
 
-Avant la mise en ligne : remplacer `mail()` par un envoi SMTP avec la boîte contact@ (OVH), et mettre l'adresse du secrétariat dans `vers`.
+L'envoi passe par une vraie boîte mail, car `mail()` échoue sur cette offre (code 11, testé le 24 décembre 2026). Serveur OVH : `smtps://ssl0.ovh.net:465`. Serveur Hostinger : `smtps://smtp.hostinger.com:465`.
+
+Avant la mise en ligne : utiliser la boîte contact@ (OVH) dans `de`, et mettre l'adresse du secrétariat dans `vers`.
