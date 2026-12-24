@@ -15,7 +15,7 @@ const nouvelles = (await getCollection('actualites')).sort((a, b) => +b.data.dat
 ---
 <Base titre="Accueil" description={c.accueil.texte}>
   <section class="hero">
-    <Picture src={maison} formats={['webp']} widths={[640, 1100, 1920]} sizes="100vw" alt="Le centre de Lusse vu du ciel : la maison en bois aux toits rouges, son jardin et son étang, au milieu de la forêt." loading="eager" fetchpriority="high" />
+    <Picture src={maison} formats={['webp']} widths={[640, 1100, 1920, 2560]} sizes="100vw" alt="Le centre de Lusse vu du ciel : la maison aux toits rouges, ses drapeaux de prières, son jardin et son étang, au milieu de la forêt." loading="eager" fetchpriority="high" />
     <div class="large"><div class="accroche">
       <h1>{c.accueil.titre}</h1>
       <p>{c.accueil.texte}</p>

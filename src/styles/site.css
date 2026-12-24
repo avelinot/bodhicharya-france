@@ -40,7 +40,7 @@ main:focus{outline:0}[hidden]{display:none!important}
 }
 
 .hero{position:relative;min-height:min(700px,88vh);display:flex;align-items:flex-end;isolation:isolate}
-.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 min(0px,max(43.75rem - 56.25vw,10rem - 22vw));border-radius:0;z-index:-1}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;border-radius:0;z-index:-1}
 .accroche{background:#fff;max-width:30rem;padding:clamp(1.4rem,3vw,2.2rem);margin-block:15rem 2rem;border-radius:8px}
 .accroche h1{font-size:clamp(2.1rem,3.6vw,2.8rem)}.accroche p{font-size:1.12rem}.accroche>:last-child{margin:0}
 @media(max-width:1000px){.hero{display:block;min-height:0}.hero picture img{position:static;height:auto;aspect-ratio:16/9}.accroche{max-width:37rem;margin:0;padding:1.6rem 0 0}}@media(max-width:600px){.hero picture img{aspect-ratio:4/3;object-position:58% 50%}}
