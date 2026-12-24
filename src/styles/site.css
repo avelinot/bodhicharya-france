@@ -40,10 +40,10 @@ main:focus{outline:0}[hidden]{display:none!important}
 }
 
 .hero{position:relative;min-height:min(700px,88vh);display:flex;align-items:flex-end;isolation:isolate}
-.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:0;z-index:-1}
-.accroche{background:#fff;max-width:37rem;padding:clamp(1.4rem,3vw,2.2rem);margin-block:19rem 2rem;border-radius:8px}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 min(0px,max(43.75rem - 56.25vw,10rem - 22vw));border-radius:0;z-index:-1}
+.accroche{background:#fff;max-width:30rem;padding:clamp(1.4rem,3vw,2.2rem);margin-block:15rem 2rem;border-radius:8px}
 .accroche h1{font-size:clamp(2.1rem,3.6vw,2.8rem)}.accroche p{font-size:1.12rem}.accroche>:last-child{margin:0}
-@media(max-width:760px){.hero{display:block;min-height:0}.hero picture img{position:static;height:auto;aspect-ratio:4/3;object-position:42% 50%}.accroche{margin:0;padding:1.6rem 0 0}}
+@media(max-width:1000px){.hero{display:block;min-height:0}.hero picture img{position:static;height:auto;aspect-ratio:16/9}.accroche{max-width:37rem;margin:0;padding:1.6rem 0 0}}@media(max-width:600px){.hero picture img{aspect-ratio:4/3;object-position:58% 50%}}
 .bande{padding-block:clamp(2.6rem,6vw,4.75rem)}.safran{background:var(--safran)}.safran h2,.safran a:not(.bouton){color:var(--nuit)}
 .grenat{background:var(--grenat);color:#fff}.grenat h2{color:#fff}.grenat .actions{margin:0}
 .bouton.clair{background:var(--safran);border-color:var(--safran);color:var(--nuit)}.bouton.clair:hover{background:#fff;border-color:#fff}.grenat .second{color:#fff;border-color:#fff}.grenat .second:hover{background:#fff;color:var(--grenat)}.grenat :focus-visible,.pied :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #0b57c2}

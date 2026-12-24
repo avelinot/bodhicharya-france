@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { Picture, Image } from 'astro:assets';
-import jardin from '../assets/photos/maison-et-etang.jpg';
+import maison from '../assets/photos/centre-vue-aerienne.jpg';
 import temple from '../assets/photos/enseignement-au-temple.jpg';
 import vue from '../assets/photos/centre-vue-du-ciel.jpg';
 import rinpoche from '../assets/photos/ringou-rinpoche.jpg';
@@ -15,7 +15,7 @@ const nouvelles = (await getCollection('actualites')).sort((a, b) => +b.data.dat
 ---
 <Base titre="Accueil" description={c.accueil.texte}>
   <section class="hero">
-    <Picture src={jardin} formats={['webp']} widths={[640, 1068]} sizes="100vw" alt="Le centre de Lusse, une maison en bois sous des drapeaux de prière, avec son jardin et son étang." loading="eager" fetchpriority="high" />
+    <Picture src={maison} formats={['webp']} widths={[640, 1100, 1920]} sizes="100vw" alt="Le centre de Lusse vu du ciel : la maison en bois aux toits rouges, son jardin et son étang, au milieu de la forêt." loading="eager" fetchpriority="high" />
     <div class="large"><div class="accroche">
       <h1>{c.accueil.titre}</h1>
       <p>{c.accueil.texte}</p>
