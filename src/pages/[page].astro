@@ -41,7 +41,7 @@ const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
         <div class="plan">
           <iframe src={carte} title="Carte Google Maps du centre à Lusse" loading="lazy" allowfullscreen></iframe>
           <div><p><strong>{c.nom}</strong><br />{c.adresse}, {c.ville}</p>
-          <p><a class="bouton" href={itineraire}>Calculer mon itinéraire</a></p></div>
+          <p><a class="bouton" href={itineraire} target="_blank" rel="noopener">Calculer mon itinéraire (nouvel onglet)</a></p></div>
         </div>
       )}
 
