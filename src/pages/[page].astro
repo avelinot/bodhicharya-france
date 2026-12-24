@@ -73,7 +73,7 @@ const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
         <h2 id="virement">Payer par virement</h2>
         <p>Indiquez votre nom et le mot « cotisation » dans le libellé.</p>
         <div class="encadre"><p><strong>{c.ibanTitulaire}</strong><br />{c.ibanBanque}<br />IBAN : <span class="iban">{c.iban}</span></p></div>
-        <p><a class="bouton" href={c.formulaireAdhesion}>Formulaire d’adhésion (PDF)</a></p>
+        <p><a class="bouton" href={c.formulaireAdhesion}>Formulaire d’adhésion (PDF)</a></p><p>Vous ne pouvez pas remplir ce formulaire papier ? <a href="/contact/">Contactez le secrétariat</a>.</p>
       </>}
 
       {p.id === 'faire-un-don' && <div class="encadre"><h2 id="comment">Donner à Bodhicharya France</h2>

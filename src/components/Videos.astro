@@ -7,7 +7,7 @@ const adresse = (v: Props['liste'][number]) =>
 ---
 <section aria-labelledby="videos">
   <h2 id="videos">{titre}</h2>
-  <ul class:list={['videos', liste.length % 2 === 1 && 'une-grande']}>
+  <ul class:list={['videos', liste.length % 2 === 1 && 'une-grande']} role="list">
     {liste.map((v) => (
       <li>
         <iframe src={adresse(v)} title={`Vidéo YouTube : ${v.titre}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>

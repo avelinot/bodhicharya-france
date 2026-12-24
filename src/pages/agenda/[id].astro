@@ -15,7 +15,7 @@ const d = e.data;
 const { Content } = await render(e);
 const sujet = encodeURIComponent(`Inscription : ${d.titre}`);
 ---
-<Base titre={d.titre} description={d.resume}>
+<Base titre={`${d.titre}, ${periode(d.debut, d.fin).toLowerCase()}`} description={d.resume}>
   <Titre titre={d.titre} chapeau={d.resume} />
   <div class="large corps avec-fiche">
     <div class="texte">

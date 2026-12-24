@@ -3,14 +3,16 @@ import type { CollectionEntry } from 'astro:content';
 import { periode, duree, iso } from '../dates';
 interface Props { evenements: CollectionEntry<'evenements'>[]; niveau?: 'h2' | 'h3' }
 const { evenements, niveau: H = 'h2' } = Astro.props;
+// Deux événements du même nom : le lien dit aussi la date, pour qui parcourt la page de lien en lien.
+const doublon = (titre: string) => evenements.filter((e) => e.data.titre === titre).length > 1;
 ---
 {evenements.length ? (
-  <ul class="dates">
+  <ul class="dates" role="list">
     {evenements.map(({ id, data: e }) => (
       <li data-fin={iso(e.fin)}>
         <p class="quand"><time datetime={iso(e.debut)}>{periode(e.debut, e.fin)}</time><span>{duree(e.debut, e.fin)}</span></p>
         <div>
-          <H><a href={`/agenda/${id}/`}>{e.titre}</a></H>
+          <H><a href={`/agenda/${id}/`}>{e.titre}{doublon(e.titre) && <span class="lecteur">, {periode(e.debut, e.fin).toLowerCase()}</span>}</a></H>
           <p class="genre">{e.type}{e.enseignant && `, avec ${e.enseignant}`}{e.exemple && <span class="exemple">Date d’exemple</span>}</p>
           <p>{e.resume}</p>
           {e.niveau && <p class="niveau"><strong>Pour qui :</strong> {e.niveau}.</p>}

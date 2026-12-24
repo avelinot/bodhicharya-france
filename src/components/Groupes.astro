@@ -4,7 +4,7 @@ import { dateLongue, iso } from '../dates';
 const groupes = (await getCollection('groupes')).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
 <h2 id="groupes">Lieux et prochaines dates</h2>
-<ul class="groupes">
+<ul class="groupes" role="list">
   {groupes.map(({ data: g }) => (
     <li>
       <h3>{g.ville}</h3>
