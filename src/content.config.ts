@@ -14,6 +14,12 @@ const pages = defineCollection({
     chapeau: z.string(),
     description: z.string(),
     photo: photo(c),
+    // Une vidéo YouTube : son identifiant (dans l'adresse, après « v= ») ou une liste de lecture.
+    videos: z.object({
+      titre: z.string(),
+      liste: z.array(z.object({ titre: z.string(), note: z.string().optional(), video: z.string().optional(), playlist: z.string().optional() })
+        .refine((v) => Boolean(v.video) !== Boolean(v.playlist), 'Indiquez soit video, soit playlist')),
+    }).optional(),
   }),
 });
 

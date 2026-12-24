@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Titre from '../components/Titre.astro';
 import Groupes from '../components/Groupes.astro';
+import Videos from '../components/Videos.astro';
 import c from '../content/donnees/centre.json';
 export async function getStaticPaths() {
   return (await getCollection('pages')).map((p) => ({ params: { page: p.id }, props: { p } }));
@@ -17,6 +18,7 @@ const tarifs = p.id === 'tarifs' ? (await getCollection('tarifs')).sort(parOrdre
 const horaires = p.id === 'venir' ? (await getCollection('horaires')).sort(parOrdre) : [];
 const cotisations = p.id === 'adhesion' ? (await getCollection('cotisations')).sort(parOrdre) : [];
 const sommaire = headings.filter((h) => h.depth === 2);
+const videos = p.data.videos;
 const lieu = encodeURIComponent(`${c.nom}, ${c.adresse}, ${c.ville}`);
 const carte = `https://www.google.com/maps?q=${lieu}&hl=fr&z=11&output=embed`;
 const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
@@ -24,10 +26,11 @@ const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
 <Base titre={p.data.titre} description={p.data.description}>
   <Titre titre={p.data.titre} chapeau={p.data.chapeau} />
   <div class="large corps">
-    {sommaire.length > 2 && (
+    {sommaire.length + (videos ? 1 : 0) > 2 && (
       <nav class="sommaire" aria-label="Sur cette page"><p>Sur cette page</p><ul>
         {tarifs.length > 0 && <li><a href="#grille">Prix</a></li>}
         {horaires.length > 0 && <li><a href="#horaires">Horaires</a></li>}
+        {videos && <li><a href="#videos">{videos.titre}</a></li>}
         {sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
       </ul></nav>
     )}
@@ -58,6 +61,8 @@ const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
       </section>}
 
       {p.id === 'pratiquer-en-ville' && <Groupes />}
+
+      {videos && <Videos {...videos} />}
 
       <Content />
 

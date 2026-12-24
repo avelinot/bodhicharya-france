@@ -1,0 +1,18 @@
+---
+interface Props { titre: string; liste: { titre: string; note?: string; video?: string; playlist?: string }[] }
+const { titre, liste } = Astro.props;
+// youtube-nocookie.com : pas de cookie de suivi tant que la vidéo n'est pas lancée.
+const adresse = (v: Props['liste'][number]) =>
+  `https://www.youtube-nocookie.com/embed/${v.playlist ? `videoseries?list=${v.playlist}&` : `${v.video}?`}hl=fr&rel=0`;
+---
+<section aria-labelledby="videos">
+  <h2 id="videos">{titre}</h2>
+  <ul class:list={['videos', liste.length % 2 === 1 && 'une-grande']}>
+    {liste.map((v) => (
+      <li>
+        <iframe src={adresse(v)} title={`Vidéo YouTube : ${v.titre}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <p><strong>{v.titre}</strong>{v.note && <><br />{v.note}</>}</p>
+      </li>
+    ))}
+  </ul>
+</section>

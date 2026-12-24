@@ -2,9 +2,16 @@
 titre: "Le centre monastique"
 chapeau: "Un lieu paisible dans les Vosges, ouvert à tous, dédié à la méditation et à l’enseignement du Dharma."
 description: "Le centre monastique bouddhiste Bodhicharya France à Lusse : activités, hébergement, bibliothèque et boutique."
-photo:
-  src: "../../assets/photos/centre-vue-du-ciel.jpg"
-  alt: "Le centre vu du ciel, au milieu d’une prairie bordée de forêt et de hauts drapeaux colorés."
+videos:
+  titre: "Le centre en vidéo"
+  liste:
+    - titre: "Présentation du centre"
+      video: "itqwkRqaeSM"
+    - titre: "Être moine à Bodhicharya"
+      video: "Pu51G2s-NyI"
+    - titre: "Reportage au centre de Lusse"
+      note: "Par Francis Bourguer"
+      video: "R-4kVJUX1GI"
 ---
 
 Le centre est le siège de l’activité de Ringou Rinpoché en France. Il est dirigé par Lama Tsultrim Guélek, qui y réside, et peut accueillir 50 personnes.

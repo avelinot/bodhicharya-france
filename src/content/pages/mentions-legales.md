@@ -24,6 +24,8 @@ Ce site ne dépose pas de cookies lui-même et ne mesure pas votre navigation.
 
 La page [Plan d’accès](/acces/) affiche une carte Google Maps. Quand vous l’ouvrez, votre navigateur se connecte à Google, qui reçoit votre adresse IP et peut déposer des cookies. L’adresse du centre et les indications de trajet sont aussi écrites sur cette page.
 
+Les pages [Vidéos et enregistrements](/archives/) et [Le centre monastique](/le-centre/) affichent des vidéos YouTube, en mode de confidentialité avancée. Votre navigateur se connecte alors à YouTube, un service de Google, qui reçoit votre adresse IP. YouTube peut enregistrer des informations dans votre navigateur, surtout si vous lancez une vidéo.
+
 ## Données personnelles
 
 Le formulaire de contact prépare un email dans votre propre messagerie : le site n’enregistre pas votre message. Le secrétariat reçoit seulement ce que vous choisissez d’envoyer.

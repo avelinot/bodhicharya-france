@@ -75,3 +75,4 @@ label{display:block;font-weight:700;margin-bottom:.3rem}input,select,textarea{wi
 .pied ul{list-style:none;padding:0;margin:0;columns:2 11rem}.pied li a{display:inline-block;padding:.4rem 0}
 @media(max-width:640px){.dates li{grid-template-columns:1fr}.accroche .bouton{width:100%;text-align:center}.exemple{margin-left:0;margin-right:.4rem}.genre .exemple{display:table;margin-top:.3rem}}
 @media print{.entete nav,.burger,.paysage,.pied nav{display:none}}
+.videos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem}.videos.une-grande>:first-child{grid-column:1/-1}.videos iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:var(--nuit)}.videos p{margin:.6rem 0 0}

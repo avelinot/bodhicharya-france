@@ -43,6 +43,6 @@ Les événements terminés disparaissent de l'agenda.
 - Remettre le lien de don vers aidesanghamonastique.fr quand ce site refonctionnera (erreur 500 en décembre 2026).
 - Vérifier la composition du conseil d'administration (page Association).
 - Vérifier que les documents hébergés sur l'ancien site restent accessibles (comptes rendus, statuts).
-- Recueillir l'accord du visiteur avant de charger la carte Google Maps de la page Plan d'accès (cookies).
+- Recueillir l'accord du visiteur avant de charger la carte Google Maps de la page Plan d'accès et les vidéos YouTube (cookies).
 - Rediriger les adresses de l'ancien site bodhicharya-france.org.
 - Faire tester le site au lecteur d'écran.
