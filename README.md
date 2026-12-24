@@ -39,7 +39,9 @@ Les événements terminés disparaissent de l'agenda.
 - Remettre en ligne les statuts et comptes rendus, dont les pages sont vides sur l'ancien site.
 - Vérifier avec le centre : tarifs, montants des cotisations (mars 2024), IBAN, délai d'annulation de 72 heures.
 - Ajouter les mentions légales et la politique de confidentialité.
-- Ajouter l'adresse de la page Facebook dans `centre.json`.
+- Faire confirmer par le centre la réduction d'impôt sur les dons (66 % et reçu annoncés sur l'ancien site), puis l'ajouter à la page Faire un don.
+- Remettre le lien de don vers aidesanghamonastique.fr quand ce site refonctionnera (erreur 500 en décembre 2026).
+- Vérifier la composition du conseil d'administration (page Association).
 - Vérifier que les documents hébergés sur l'ancien site restent accessibles (comptes rendus, statuts).
 - Recueillir l'accord du visiteur avant de charger la carte Google Maps de la page Plan d'accès (cookies).
 - Rediriger les adresses de l'ancien site bodhicharya-france.org.

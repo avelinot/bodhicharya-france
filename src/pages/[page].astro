@@ -71,9 +71,12 @@ const itineraire = `https://www.google.com/maps/dir/?api=1&destination=${lieu}`;
         <p><a class="bouton" href={c.formulaireAdhesion}>Formulaire d’adhésion (PDF)</a></p>
       </>}
 
-      {p.id === 'faire-un-don' && <div class="encadre"><h2 id="comment">Comment donner</h2>
-        <p>Écrivez ou téléphonez au secrétariat, qui vous indiquera comment faire votre don.</p>
-        <p class="actions"><a class="bouton" href="/contact/">Contacter le secrétariat</a></p></div>}
+      {p.id === 'faire-un-don' && <div class="encadre"><h2 id="comment">Donner à Bodhicharya France</h2>
+        <h3>Par virement</h3>
+        <p><strong>{c.ibanTitulaire}</strong><br />{c.ibanBanque}<br />IBAN : <span class="iban">{c.iban}</span></p>
+        <h3>Par chèque</h3>
+        <p>À l’ordre de Bodhicharya-France, à envoyer à :<br />Centre bouddhiste Bodhicharya France<br />{c.adresse}<br />{c.ville}</p>
+        <p>Une question sur votre don ? <a href="/contact/">Contactez le secrétariat</a>.</p></div>}
       {p.id === 'premiere-visite' && <p class="actions"><a class="bouton" href="/agenda/">Voir les prochaines dates</a><a class="bouton second" href="/contact/">Poser une question</a></p>}
     </div>
   </div>
