@@ -38,7 +38,7 @@ Les événements terminés disparaissent de l'agenda.
 - Vérifier avec le centre la règle d'adhésion pour les groupes en ville.
 - Remettre en ligne les statuts et comptes rendus, dont les pages sont vides sur l'ancien site.
 - Vérifier avec le centre : tarifs, montants des cotisations (mars 2024), IBAN, délai d'annulation de 72 heures.
-- Ajouter les mentions légales et la politique de confidentialité.
+- Faire relire les mentions légales par le centre : directeur de la publication, téléphone de l'hébergeur, crédits des photos. Compléter la partie données personnelles quand les inscriptions en ligne seront reliées.
 - Faire confirmer par le centre la réduction d'impôt sur les dons (66 % et reçu annoncés sur l'ancien site), puis l'ajouter à la page Faire un don.
 - Remettre le lien de don vers aidesanghamonastique.fr quand ce site refonctionnera (erreur 500 en décembre 2026).
 - Vérifier la composition du conseil d'administration (page Association).

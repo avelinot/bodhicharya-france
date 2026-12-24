@@ -1,0 +1,35 @@
+---
+titre: "Mentions légales"
+chapeau: "Qui publie ce site, qui l’héberge et ce qu’il fait de vos données."
+description: "Mentions légales du site de Bodhicharya France : éditeur, directeur de la publication, hébergeur, cookies et données personnelles."
+---
+
+## Éditeur
+
+Ce site est publié par l’association Bodhicharya France, 1, La Bouille, 88490 Lusse.
+
+- **Téléphone :** [+33 3 29 51 21 93](tel:+33329512193)
+- **Email :** [contact@bodhicharya-france.org](mailto:contact@bodhicharya-france.org)
+- **Directeur de la publication :** Denis Mangin, président de l’association
+
+## Hébergeur
+
+Hostinger International Limited, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Site : [hostinger.com](https://www.hostinger.com/fr).
+
+Le nom de domaine est enregistré chez OVH, 2 rue Kellermann, 59100 Roubaix.
+
+## Cookies
+
+Ce site ne dépose pas de cookies lui-même et ne mesure pas votre navigation.
+
+La page [Plan d’accès](/acces/) affiche une carte Google Maps. Quand vous l’ouvrez, votre navigateur se connecte à Google, qui reçoit votre adresse IP et peut déposer des cookies. L’adresse du centre et les indications de trajet sont aussi écrites sur cette page.
+
+## Données personnelles
+
+Le formulaire de contact prépare un email dans votre propre messagerie : le site n’enregistre pas votre message. Le secrétariat reçoit seulement ce que vous choisissez d’envoyer.
+
+Pour consulter, corriger ou faire effacer les informations que l’association possède sur vous, [écrivez au secrétariat](/contact/).
+
+## Liens vers d’autres sites
+
+Ce site contient des liens vers d’autres sites. L’association ne contrôle pas leur contenu et n’en est pas responsable.
