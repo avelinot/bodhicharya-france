@@ -23,12 +23,6 @@ const nouvelles = (await getCollection('actualites')).sort((a, b) => +b.data.dat
     </div></div>
   </section>
 
-  <section class="bande"><div class="large">
-    <h2>Prochaines retraites</h2>
-    <Dates evenements={evenements} niveau="h3" />
-    <p><a href="/agenda/">Toutes les dates</a></p>
-  </div></section>
-
   {nouvelles.length > 0 && <section class="bande"><div class="large">
     <h2>Nouvelles du centre</h2>
     <ul class="nouvelles" role="list">
@@ -36,6 +30,12 @@ const nouvelles = (await getCollection('actualites')).sort((a, b) => +b.data.dat
     </ul>
     <p><a href="/actualites/">Toutes les nouvelles</a></p>
   </div></section>}
+
+  <section class="bande"><div class="large">
+    <h2>Prochaines retraites</h2>
+    <Dates evenements={evenements} niveau="h3" />
+    <p><a href="/agenda/">Toutes les dates</a></p>
+  </div></section>
 
   <section class="bande safran"><div class="large deux">
     <div>
