@@ -50,6 +50,7 @@ main:focus{outline:0}[hidden]{display:none!important}
 .bande{padding-block:clamp(2.6rem,6vw,4.75rem)}
 /* Deux bandes blanches qui se suivent : un seul espace entre elles. */
 [class="bande"]+[class="bande"]{padding-top:0}
+@media(min-width:1001px){.hero+.bande{padding-top:2.4rem}}
 .safran{background:var(--safran)}.safran h2,.safran a:not(.bouton){color:var(--nuit)}
 .grenat{background:var(--grenat);color:#fff}.grenat h2{color:#fff}.grenat .actions{margin:0}
 .bouton.clair{background:var(--safran);border-color:var(--safran);color:var(--nuit)}.bouton.clair:hover{background:#fff;border-color:#fff}.grenat .second{color:#fff;border-color:#fff}.grenat .second:hover{background:#fff;color:var(--grenat)}.grenat :focus-visible,.pied :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #0b57c2}
