@@ -61,6 +61,7 @@ main:focus{outline:0}[hidden]{display:none!important}
 
 .dates{list-style:none;padding:0;border-bottom:1px solid var(--trait)}.dates li{display:grid;grid-template-columns:15rem 1fr;gap:.4rem 2rem;padding:1.5rem 0;border-top:1px solid var(--trait)}
 /* Agenda : pas de trait entre le bandeau et le premier événement affiché. */
+.corps:has(>.pleine){padding-top:clamp(1rem,2.5vw,1.875rem)}
 .pleine .dates li:nth-child(1 of :not([hidden])){border-top:0;padding-top:0}
 .dates p{margin:0 0 .35rem;max-width:42rem}.dates h2,.dates h3{font-size:1.55rem;margin:0 0 .2rem}
 .quand time{display:block;font:700 1.3rem/1.2 var(--titre)}.quand span,.genre{color:var(--doux)}
